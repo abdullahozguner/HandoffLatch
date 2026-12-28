@@ -1,5 +1,5 @@
 // Local stdio preview. One process is bound to one user-selected Git root.
-import {realpathSync} from 'node:fs'
+import {realpathSync,readFileSync} from 'node:fs'
 import {isAbsolute} from 'node:path'
 import {createInterface} from 'node:readline'
 import {once} from 'node:events'
@@ -8,6 +8,7 @@ import {compare,printable} from './drift.mjs'
 import {loadNote} from './notes.mjs'
 import {summarize} from './context.mjs'
 
+const {version}=JSON.parse(readFileSync(new URL('./package.json',import.meta.url),'utf8'))
 const [root,flag,...extra]=process.argv.slice(2)
 const allowNotes=flag==='--allow-notes'
 const protocolVersion='2025-11-25'
@@ -75,7 +76,7 @@ function handle(line) {
   if (method==='initialize' && state==='new') {
     if (typeof params.protocolVersion!=='string' || !object(params.capabilities) || !object(params.clientInfo)) return invalid()
     state='starting'
-    return ok({protocolVersion,capabilities:{tools:{}},serverInfo:{name:'relaycheck-local',version:'0.1.0-preview'}})
+    return ok({protocolVersion,capabilities:{tools:{}},serverInfo:{name:'relaycheck-local',version}})
   }
   if (state!=='ready') return error(id,-32002,'Initialize first')
   if (method==='tools/list') return ok({tools})

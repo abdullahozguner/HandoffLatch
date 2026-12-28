@@ -1,20 +1,33 @@
 #!/usr/bin/env node
 import {contextView, workspaceSummary} from './context.mjs'
-import {lstatSync} from 'node:fs'
+import {lstatSync, readFileSync} from 'node:fs'
 import {compare, describe, printable} from './drift.mjs'
 import {CliError} from './errors.mjs'
 import {inspect, loadNote, readInput, saveNote} from './notes.mjs'
 import {snapshot, worktree} from './snapshot.mjs'
 
-const usage = `HandoffLatch 0.4.0-rc.1 | Run in a trusted Git working tree
-node cli.mjs save "goal" "next action" ["checks and blockers"]
-node cli.mjs save --stdin
-node cli.mjs handoff <Codex|Claude|Gemini>
-node cli.mjs context [--json] [--redacted]
-node cli.mjs check
-node cli.mjs explain [--json]
-node cli.mjs inspect [--json] [--redacted]
-node cli.mjs resume [Codex|Claude|Gemini] [--redacted]
+const {version} = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const usage = `HandoffLatch ${version} | Run in a trusted Git working tree
+
+Try the isolated example:
+  handofflatch --demo
+
+Preview without saving:
+  handofflatch context --redacted
+
+Installed commands:
+  handofflatch context [--json] [--redacted]
+  handofflatch save "goal" "next action" ["checks and blockers"]
+  handofflatch save --stdin
+  handofflatch handoff <Codex|Claude|Gemini>
+  handofflatch check
+  handofflatch explain [--json]
+  handofflatch inspect [--json] [--redacted]
+  handofflatch resume [Codex|Claude|Gemini] [--redacted]
+  handofflatch mcp-config   Print private local paths for a read-only MCP session
+  handofflatch --version
+
+Source checkout: replace handofflatch with node /path/to/HandoffLatch/cli.mjs
 Exit 0 = success, 2 = stale, 1 = error. Save replaces the local note.`
 
 function validArgs(command, args) {
@@ -47,6 +60,18 @@ function staleWarning(report) {
 
 async function main([command, ...args]) {
   if ((!command || command === '-h' || command === '--help') && !args.length) return console.log(usage)
+  if (!args.length && ['-v', '--version'].includes(command)) return console.log(version)
+  if (!args.length && command === '--demo') return import('./quickstart.mjs')
+  if (!args.length && command === 'mcp-config') {
+    const {root} = worktree()
+    const {readOnlyServer} = await import('./server-config.mjs')
+    try {
+      const server = readOnlyServer(root)
+      return console.log(JSON.stringify({mcpServers:{relaycheck:server}}))
+    } catch {
+      throw new CliError('Could not verify the local MCP server. Check Git, the installation and paths. Avoid dollar signs and Git overrides.')
+    }
+  }
   if (!validArgs(command, args)) throw new CliError(usage)
   const {root, path} = worktree()
   if (command === 'context') {
