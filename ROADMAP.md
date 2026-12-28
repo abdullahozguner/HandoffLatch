@@ -44,4 +44,4 @@ Share only the optional JSON line. Accept only pilot version 2 with four distinc
 
 ## M4 • First public release candidate
 
-Prepare an English terminal demo, reproducible setup, contribution guide, issue templates and Windows/Linux CI proposal. Get owner approval before publishing or enabling automation. Consider instruction-file integrations only after users request them.
+The public release candidate introduced the English quickstart, contribution guide and issue templates. Version 0.4.0 adds an installed demo, a verified read-only MCP configuration and [continuous integration](.github/workflows/ci.yml) on three platforms. Real participant feedback remains separate from synthetic checks.

@@ -78,6 +78,9 @@ node $relay resume Codex
 | `save "goal" "next action" ["checks and blockers"]` | Replace the worktree's single local note. Checks default to `Unverified`. |
 | `save --stdin` | Read a JSON note from standard input. See the input contract below. |
 | `handoff <Codex\|Claude\|Gemini>` | [Prepare a short prompt](#quick-handoff-preview) for the next agent. Create a checkpoint only if none exists. |
+| `--demo` | Run the disposable checkout example in a temporary repository. |
+| `--version` | Print the installed version, even outside Git. |
+| `mcp-config` | Print [verified local MCP settings](../MCP.md#claude-code) with absolute paths and no note access. |
 | `context [--json] [--redacted]` | Preview Git changes independently of the handoff. |
 | `check` | Report whether the stored state still matches. |
 | `inspect [--json] [--redacted]` | Read the saved note and check freshness. **Can display stale notes.** |

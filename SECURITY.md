@@ -6,11 +6,11 @@ Use GitHub's **Report a vulnerability** option if it is available on the reposit
 
 Include the affected revision, operating system, Node and Git versions, expected behavior and a minimal reproduction using invented data. Omit credentials, real paths, task text and full logs.
 
-## Before trying the preview
+## Before your first handoff
 
 - Use a trusted checkout and Git configuration. Keep secrets out of notes. Local checkpoints are plaintext.
 - Review the generated MCP command and exact directory before granting trust. Do not approve a shared parent directory.
 - Leave task access disabled unless the connected provider may receive the task. Other tools in the same client have their own permissions.
 - If a scan fails or returns STALE, inspect your changes locally before saving again. A new save replaces the existing checkpoint.
 
-See [Privacy](PRIVACY.md) for the data model and limits. This preview has no guaranteed response time or supported release window.
+See [Privacy](PRIVACY.md) for the data model and limits. This project has no guaranteed response time or supported release window.

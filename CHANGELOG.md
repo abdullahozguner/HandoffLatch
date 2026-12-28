@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · 2026-12-28
+
+- Run the isolated second-edit demo with `handofflatch --demo`. Help shows installed commands, and `--version` reads the package version.
+- Use `handofflatch mcp-config` to probe the local MCP server and print its read-only configuration for the current Git worktree. Claude Code and Codex examples are in [MCP.md](MCP.md).
+- Keep the existing v1 note format, `relaycheck` alias, MCP tool names and stale-task protections. The MCP server now reports the package version.
+
 ## 0.4.0-rc.1 — HandoffLatch preview
 
 - Rename RelayCheck to HandoffLatch and include the MIT license. Keep the old command alias, note path, MCP names and pilot JSON labels.

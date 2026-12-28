@@ -1,4 +1,4 @@
-# Getting started with HandoffLatch 0.4.0-rc.1
+# Getting started with HandoffLatch 0.4.0
 
 Extract the archive outside the project you plan to check. You need Node.js 22 or later and Git on your PATH. No package installation is required.
 

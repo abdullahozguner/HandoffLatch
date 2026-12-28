@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/abdullahozguner/HandoffLatch/actions/workflows/ci.yml"><img src="https://github.com/abdullahozguner/HandoffLatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
-  <a href="https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0-rc.1"><img src="https://img.shields.io/badge/preview-v0.4.0--rc.1-087f72" alt="Preview v0.4.0-rc.1"></a>
+  <a href="https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/release-v0.4.0-087f72" alt="Release v0.4.0"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-37465c" alt="Node.js 22 or newer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37465c" alt="MIT license"></a>
 </p>
@@ -21,12 +21,10 @@ You save a task to test a **250 ms** checkout delay. Someone changes it to **400
 
 ## Try it locally
 
-With Node.js 22+ and Git, run this outside your projects. No package install or AI account is required.
+With **Node.js 22+, npm and Git**, run this from a trusted folder. It downloads the tagged source from GitHub to the npm cache and runs the demo without a global install. Use `npx.cmd` in Windows PowerShell if needed.
 
 ```sh
-git clone https://github.com/abdullahozguner/HandoffLatch.git
-cd HandoffLatch
-node quickstart.mjs
+npx --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0.tar.gz --demo
 ```
 
 Expect **CURRENT → STALE → CURRENT**. The demo edits and restores a sample file in a temporary repository, then cleans up on normal exit.
@@ -46,15 +44,28 @@ Expect **CURRENT → STALE → CURRENT**. The demo edits and restores a sample f
 
 </details>
 
-## Install
-
-For regular use, install the [tagged preview](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0-rc.1) directly from GitHub. This adds the `handofflatch` command to your global npm tools. It also installs the legacy `relaycheck` alias. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
+<details>
+<summary>Run from a source checkout without npm</summary>
 
 ```sh
-npm install -g --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0-rc.1.tar.gz
+git clone --branch v0.4.0 --depth 1 https://github.com/abdullahozguner/HandoffLatch.git
+cd HandoffLatch
+node quickstart.mjs
 ```
 
-To remove it, run `npm uninstall -g handofflatch`. To skip global installation, substitute `node "/path/to/HandoffLatch/cli.mjs"` for `handofflatch` in the examples below.
+After cloning, this example works offline. If you already have the repository, run just the last command from its root.
+
+</details>
+
+## Install
+
+For regular use, install the [tagged release](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0) directly from GitHub. This adds the `handofflatch` command to your global npm tools. It also installs the legacy `relaycheck` alias. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
+
+```sh
+npm install -g --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0.tar.gz
+```
+
+Check the installation with `handofflatch --version` (expected `0.4.0`). To remove it, run `npm uninstall -g handofflatch`. To skip global installation, substitute `node "/path/to/HandoffLatch/cli.mjs"` for `handofflatch` in the examples below.
 
 ## Hand off a task
 
@@ -78,6 +89,8 @@ handofflatch resume Codex
 | Error · 1 | The note or scan could not be verified. | Check the working directory, note and permissions before retrying. |
 
 ## Connect an agent
+
+For [Claude Code](MCP.md#claude-code), run `handofflatch mcp-config` in your trusted Git project. It verifies the local server and prints configuration containing private absolute paths. Keep that output local. The [Codex setup](MCP.md#try-with-codex-in-an-isolated-configuration) also works with the installed CLI.
 
 The [read-only MCP server](MCP.md) exposes `relaycheck_context` and `relaycheck_status` by default. Codex, Claude Code and Antigravity CLI returned matching results in a synthetic Windows test. Gemini CLI configuration has server-side tests only.
 

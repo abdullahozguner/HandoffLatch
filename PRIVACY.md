@@ -1,6 +1,6 @@
 # Privacy and trust boundaries
 
-HandoffLatch runs locally. It does not contact a model, send telemetry, launch an agent, install hooks or start a service. It invokes the Git executable on PATH. Use a trusted checkout, local objects, trusted Git configuration and a trusted executable search path. Git filters, filesystem monitors and other programs configured by the repository or machine can have their own effects. The CLI asks Git to disable terminal prompts, optional locks and lazy object fetching.
+HandoffLatch runs locally. It does not contact a model, send telemetry, launch an agent, install hooks or open a network port. The npm and npx examples download code from GitHub before the local CLI runs. It invokes the Git executable on PATH. Use a trusted checkout, local objects, trusted Git configuration and a trusted executable search path. Git filters, filesystem monitors and other programs configured by the repository or machine can have their own effects. The CLI asks Git to disable terminal prompts, optional locks and lazy object fetching.
 
 ## What is saved
 
@@ -20,6 +20,8 @@ A shell may store literal JSON in a pipeline, here-string or script. Prompted te
 
 | Command | Information it can show |
 | --- | --- |
+| `mcp-config` | Private absolute paths to Node, the MCP entry point and the worktree. It starts a short-lived local server to verify the read-only tool list. Keep the output out of shared logs. |
+| `--demo` | A fictional change in a disposable repository. The command does not inspect the calling project. |
 | `save` | Success message and short commit ID. |
 | `check` | Status, short commit ID and saved time when current, or changed categories on drift. |
 | `explain`, including JSON | Status, changed branch names and short commit IDs, index change, changed paths and status codes. Text can identify file type and executable-bit changes. JSON includes every changed path. Neither output contains the stored mode map. |

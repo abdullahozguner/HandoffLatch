@@ -2,18 +2,69 @@
 
 HandoffLatch can serve a single trusted worktree to a local MCP client over standard input and output. No port is opened. Node 22+ and Git are required. Use the absolute path of the repository root, not a subfolder. The checkout must have a commit.
 
+To run without a global installation, substitute `node "/path/to/HandoffLatch/cli.mjs"` for `handofflatch` or `handofflatch.cmd` below.
+
 Existing RelayCheck configurations keep the same server key and tool names. If you move the executable or checkout, review and update absolute paths first.
+
+## Claude Code
+
+Start in the root of a trusted Git worktree with at least one commit. Install [HandoffLatch](README.md#install) and Claude Code first. A saved note is only needed for `relaycheck_status`. To check the connection without saving anything, use `relaycheck_context`.
+
+Run `handofflatch mcp-config` to inspect the JSON locally. It verifies the server handshake and the two default tool names. It prints the local Node executable, server path and Git root. The command writes no settings and never enables `--allow-notes`. Keep the paths private. Avoid dollar signs in installation and repository paths.
+
+These commands use [Claude Code session flags](https://code.claude.com/docs/en/cli-reference). Strict mode selects this configuration for the session and can leave other MCP servers unavailable until you exit. Your saved configuration stays in place.
+
+**Bash or zsh**
+
+```sh
+config="$(handofflatch mcp-config)" && claude --strict-mcp-config --mcp-config "$config"
+```
+
+**Windows PowerShell**
+
+A temporary file avoids JSON quoting issues. The example removes it when Claude exits normally. If the shell is forcibly closed, the temporary file can remain.
+
+```powershell
+$config = & {
+    $previous = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        handofflatch.cmd mcp-config
+    } finally {
+        [Console]::OutputEncoding = $previous
+    }
+}
+if ($LASTEXITCODE -ne 0 -or -not $config) { throw "Check the installation and Git worktree" }
+$file = [IO.Path]::GetTempFileName()
+try {
+    [IO.File]::WriteAllText($file, $config, [Text.UTF8Encoding]::new($false))
+    claude --strict-mcp-config --mcp-config $file
+} finally {
+    Remove-Item -LiteralPath $file -ErrorAction SilentlyContinue
+}
+```
+
+In Claude Code, inspect `/mcp` for `relaycheck`. Ask it to call `relaycheck_context` and report only the change counts. If you saved a checkpoint, ask it to call `relaycheck_status`. Expect CURRENT when the same checkout still matches or STALE after a second edit. A missing note yields UNAVAILABLE. Review any trust prompt before continuing. These settings constrain this MCP server only. They do not restrict other Claude tools.
 
 ## Try with Codex in an isolated configuration
 
-The following PowerShell example assumes the repository and tool already exist. Replace both paths. This uses a fresh Codex home for the current terminal so it does not register the server for other projects. Use a disposable project first. Do not put credentials in this temporary configuration.
+Run this PowerShell example from the project root with HandoffLatch installed. This uses a fresh Codex home for the current terminal so it does not register the server for other projects. Use a disposable project first. Do not put credentials in this temporary configuration.
 
 ```powershell
-$tool = (Resolve-Path 'C:\Tools\HandoffLatch\mcp.mjs').Path
-$repo = (Resolve-Path 'C:\Projects\Demo').Path
+$config = & {
+    $previous = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+        handofflatch.cmd mcp-config
+    } finally {
+        [Console]::OutputEncoding = $previous
+    }
+}
+if ($LASTEXITCODE -ne 0 -or -not $config) { throw "Check the installation and Git worktree" }
+$server = ($config | ConvertFrom-Json).mcpServers.relaycheck
 $env:CODEX_HOME = Join-Path $env:TEMP ("relaycheck-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $env:CODEX_HOME | Out-Null
-codex mcp add relaycheck -- node $tool $repo
+codex mcp add relaycheck -- $server.command $server.args[0] $server.args[1]
 codex mcp list
 ```
 
