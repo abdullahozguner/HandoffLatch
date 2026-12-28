@@ -1,0 +1,19 @@
+{
+  "name": "handofflatch",
+  "version": "0.4.0-rc.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "handofflatch": "./cli.mjs",
+    "relaycheck": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node demo.mjs",
+    "benchmark": "node benchmark.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,49 @@
+# Local notes and interrupted writes
+relaycheck-v*.json
+relaycheck-v*.json.*
+.relaycheck/
+.relaycheck-*
+
+# Credentials and local configuration
+.env*
+.npmrc
+.netrc
+.git-credentials
+.ssh/
+.aws/
+credentials.*
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Dependencies, caches and local output
+node_modules/
+.npm/
+.cache/
+coverage/
+dist/
+build/
+tmp/
+temp/
+benchmark-results/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Generated archives
+*.zip
+*.tgz
+*.tar
+*.tar.*
+*.7z
+*.gz
+*.rar
