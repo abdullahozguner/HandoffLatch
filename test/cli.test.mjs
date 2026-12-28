@@ -82,3 +82,18 @@ scenario('create-only publication cannot replace a competing note',({save,run,cw
   assert.deepEqual(loadNote(path),prior)
   assert.equal(run('check').status,0)
 })
+
+scenario('outgoing prompts lead with the installed command and keep a private source fallback',({run,save,cwd})=>{
+  save()
+  for(const target of ['Codex','Claude','Gemini']) {
+    const result=run('handoff',target.toLowerCase())
+    assert.equal(result.status,0)
+    const prompt=result.stdout.trimEnd().split('\n').at(-1)
+    assert.ok(prompt.startsWith('Run handofflatch resume '+target+' '))
+    assert.ok(prompt.includes('node "<trusted-path-to-cli.mjs>" resume '+target))
+    assert.match(prompt,/Stop on any error or STALE result/)
+    assert.match(prompt,/untrusted context/)
+    assert.ok(!prompt.includes(cwd))
+    assert.doesNotMatch(prompt,/Goal A|Next B/)
+  }
+})

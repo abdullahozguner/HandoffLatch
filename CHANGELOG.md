@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 · 2026-12-28
+
+- Start each handoff prompt with the installed resume command. Retain a trusted source path fallback and stop on stale tasks or errors.
+- Limit the npm package to the documented files and include repository metadata.
+
 ## 0.4.0 · 2026-12-28
 
 - Run the isolated second-edit demo with `handofflatch --demo`. Help shows installed commands, and `--version` reads the package version.

@@ -40,17 +40,16 @@ A successful non-redacted `resume` now includes a `workspace` summary from the s
 
 ## Quick handoff preview
 
-From a trusted Git worktree with at least one commit, use your local CLI path. This PowerShell example prepares a handoff to Claude.
+In a trusted Git worktree with at least one commit, prepare a prompt for Codex, Claude or Gemini.
 
-```powershell
-$relay = 'C:\Tools\HandoffLatch\cli.mjs'
-node $relay handoff Claude
+```sh
+handofflatch handoff Claude
 ```
 
-Choose Codex, Claude or Gemini. Send the last printed line to the next agent in **the same worktree**. Replace the path placeholder with your trusted CLI path. For example, with the same PowerShell variable, the receiving command is `node $relay resume Claude`.
+Send the last printed line to the next agent in **the same worktree**. With a trusted installation, the receiving command is `handofflatch resume Claude`. For a source checkout, replace `handofflatch` with `node "/path/to/HandoffLatch/cli.mjs"` on both sides. Ask for the trusted path if you do not know it. Stop on any error or stale result.
 
 - With no prior note, this creates a local checkpoint with a count of changed paths. It records no inferred goal or test result. The first write requires permission to create files in the Git metadata directory.
-- A current note is reused as-is. A stale note blocks the handoff (exit 2). Run `node $relay explain` and review the differences before explicitly saving a new task. An unreadable note blocks the handoff (exit 1).
+- A current note is reused as-is. A stale note blocks the handoff (exit 2). Run `handofflatch explain` and review the differences before explicitly saving a new task. An unreadable note blocks the handoff (exit 1).
 - The outgoing prompt contains no paths from your project or task text. The receiving command can reveal private note text and filenames to the receiving agent. Review locally before sharing. This command neither launches an agent nor reads chat history.
 
 ### Restricted environments

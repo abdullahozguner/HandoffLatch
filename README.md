@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/abdullahozguner/HandoffLatch/actions/workflows/ci.yml"><img src="https://github.com/abdullahozguner/HandoffLatch/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI on main"></a>
-  <a href="https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/release-v0.4.0-087f72" alt="Release v0.4.0"></a>
+  <a href="https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.1"><img src="https://img.shields.io/badge/release-v0.4.1-087f72" alt="Release v0.4.1"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Node.js-22%2B-37465c" alt="Node.js 22 or newer"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37465c" alt="MIT license"></a>
 </p>
@@ -24,7 +24,7 @@ You save a task to test a **250 ms** checkout delay. Someone changes it to **400
 With **Node.js 22+, npm and Git**, run this from a trusted folder. It downloads the tagged source from GitHub to the npm cache and runs the demo without a global install. Use `npx.cmd` in Windows PowerShell if needed.
 
 ```sh
-npx --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0.tar.gz --demo
+npx --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.1.tar.gz --demo
 ```
 
 Expect **CURRENT → STALE → CURRENT**. The demo edits and restores a sample file in a temporary repository, then cleans up on normal exit.
@@ -48,7 +48,7 @@ Expect **CURRENT → STALE → CURRENT**. The demo edits and restores a sample f
 <summary>Run from a source checkout without npm</summary>
 
 ```sh
-git clone --branch v0.4.0 --depth 1 https://github.com/abdullahozguner/HandoffLatch.git
+git clone --branch v0.4.1 --depth 1 https://github.com/abdullahozguner/HandoffLatch.git
 cd HandoffLatch
 node quickstart.mjs
 ```
@@ -59,13 +59,13 @@ After cloning, this example works offline. If you already have the repository, r
 
 ## Install
 
-For regular use, install the [tagged release](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0) directly from GitHub. This adds the `handofflatch` command to your global npm tools. It also installs the legacy `relaycheck` alias. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
+For regular use, install the [tagged release](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.1) directly from GitHub. This adds the `handofflatch` command to your global npm tools. It also installs the legacy `relaycheck` alias. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
 
 ```sh
-npm install -g --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0.tar.gz
+npm install -g --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.1.tar.gz
 ```
 
-Check the installation with `handofflatch --version` (expected `0.4.0`). To remove it, run `npm uninstall -g handofflatch`. To skip global installation, substitute `node "/path/to/HandoffLatch/cli.mjs"` for `handofflatch` in the examples below.
+Check the installation with `handofflatch --version` (expected `0.4.1`). To remove it, run `npm uninstall -g handofflatch`. To skip global installation, substitute `node "/path/to/HandoffLatch/cli.mjs"` for `handofflatch` in the examples below.
 
 ## Hand off a task
 
@@ -87,6 +87,8 @@ handofflatch resume Codex
 | `CURRENT` · 0 | The sampled state matches. The task is printed. | Review the instructions before acting. |
 | `STALE` · 2 | The task stays hidden. | Run `handofflatch explain`, review the diff and keep intentional edits. Save a revised task when ready. |
 | Error · 1 | The note or scan could not be verified. | Check the working directory, note and permissions before retrying. |
+
+For a copyable prompt, run `handofflatch handoff Claude`. It reuses a current note or creates a review-only checkpoint if none exists. A stale note blocks the prompt. [See how quick handoff works](docs/README.md#quick-handoff-preview).
 
 ## Connect an agent
 

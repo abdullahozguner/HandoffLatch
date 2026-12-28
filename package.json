@@ -1,7 +1,6 @@
 {
   "name": "handofflatch",
-  "version": "0.4.0",
-  "private": true,
+  "version": "0.4.1",
   "type": "module",
   "bin": {
     "handofflatch": "./cli.mjs",
@@ -15,5 +14,52 @@
     "demo": "node demo.mjs",
     "benchmark": "node benchmark.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "description": "Detect stale coding agent handoffs by comparing a saved checkpoint with the Git worktree.",
+  "files": [
+    "cli.mjs",
+    "context.mjs",
+    "drift.mjs",
+    "errors.mjs",
+    "fixture.mjs",
+    "mcp.mjs",
+    "notes.mjs",
+    "quickstart.mjs",
+    "server-config.mjs",
+    "setup.mjs",
+    "snapshot.mjs",
+    "demo.mjs",
+    "benchmark.mjs",
+    "pilot.mjs",
+    "bench",
+    "test",
+    "docs",
+    "BENCHMARKS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "GETTING_STARTED.md",
+    "MCP.md",
+    "PRIVACY.md",
+    "ROADMAP.md",
+    "SECURITY.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahozguner/HandoffLatch.git"
+  },
+  "homepage": "https://github.com/abdullahozguner/HandoffLatch#readme",
+  "bugs": {
+    "url": "https://github.com/abdullahozguner/HandoffLatch/issues"
+  },
+  "keywords": [
+    "git",
+    "cli",
+    "handoff",
+    "mcp",
+    "coding-agents"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
