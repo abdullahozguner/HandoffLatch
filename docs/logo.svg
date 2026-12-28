@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">HandoffLatch</title>
+  <rect width="128" height="128" rx="25" fill="#080e24"/>
+  <path fill="#25edc4" d="M57 27H30a13 13 0 0 0-13 13v49a13 13 0 0 0 13 13h27V87H32V42h14v14h11V43l18-3-2-9-16 3z"/>
+  <circle cx="76" cy="39" r="9" fill="#25edc4"/>
+  <path fill="#fff" d="M89 27h9a13 13 0 0 1 13 13v49a13 13 0 0 1-13 13H71V86H46V71h39v16h11V42h-7z"/>
+</svg>

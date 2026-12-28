@@ -44,3 +44,17 @@ jobs:
           npm install --prefix "$dest" --offline --ignore-scripts --no-audit --no-fund "./$package"
           cd "$dest"
           ./node_modules/.bin/handofflatch --help
+      - name: Test the documented release install
+        if: github.event_name == 'push' && matrix.node == 24
+        env:
+          npm_config_prefix: ${{ runner.temp }}/release-cli
+          npm_config_audit: "false"
+          npm_config_fund: "false"
+        run: |
+          npm install -g --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.0-rc.1.tar.gz
+          cd "$npm_config_prefix"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            ./handofflatch --help
+          else
+            ./bin/handofflatch --help
+          fi

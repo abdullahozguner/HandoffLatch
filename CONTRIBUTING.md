@@ -20,13 +20,8 @@ There is no dependency installation step. Use a normal shell outside Git hooks. 
 4. Rerun the commands above. For performance changes, run `npm run benchmark` and describe the workload and machine.
 5. Open a focused pull request with the affected commands, expected behavior, actual results, platform, skipped tests and remaining uncertainty. Never attach real notes, environment dumps or terminal histories.
 
-## Proposed CI matrix
+## Continuous integration
 
-This is a proposal. No workflow is enabled by this document.
+[GitHub Actions](https://github.com/abdullahozguner/HandoffLatch/actions/workflows/ci.yml) runs on pushes and pull requests to `main`. Each job runs the tests and demo on Ubuntu or Windows with Node.js 22 or 24, then packs and installs a local archive offline in an empty directory and checks the CLI launcher. On pushes, the Node.js 24 jobs also test the README install command from GitHub in a temporary prefix.
 
-| Runner | Node.js | Required commands |
-| --- | --- | --- |
-| Ubuntu | 22, 24 | All five commands above |
-| Windows | 22, 24 | All five commands above |
-
-Use four independent jobs on pull requests with read-only repository access, no secrets, no package publishing and a ten-minute timeout. Pin checkout and Node setup actions to reviewed commits before activation. Report skips separately and investigate new ones. Require a successful Linux run with real symlink and executable-bit coverage. Keep interactive client sign-in, model calls, volunteer sessions and benchmarks out of CI.
+The workflow has read-only repository access. It does not publish packages or use external AI accounts. Report platform-specific skips and investigate new ones. Keep credentials and personal projects out of test fixtures.
