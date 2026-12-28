@@ -16,7 +16,7 @@ Include the exit code and whether the task was withheld.
 
 ## Environment
 
-- RelayCheck revision
+- HandoffLatch version or commit
 - OS and filesystem
 - Node and Git versions
 - Optional client and version

@@ -1,22 +1,27 @@
 # HandoffLatch
 
-**Check whether your code changed before the next coding agent resumes.**
+**Catch stale instructions before another coding agent resumes your work.**
 
-[Quickstart](#see-it-in-one-command) · [MCP setup](MCP.md) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+You save a task to test a 250 ms checkout delay. Someone changes it to 400 ms. Same branch, same commit, same modified file in `git status`. HandoffLatch catches the second edit, withholds the task on `resume` and shows what changed with `explain`.
 
-You ask a coding agent to test a 250 ms checkout delay. Before the next session starts, someone changes it to 400 ms. The branch and commit are unchanged. Even `git status` still shows the same modified file.
+[Run the demo](#try-it-locally) · [Hand off a task](#hand-off-a-task) · [MCP setup](MCP.md) · [Privacy](PRIVACY.md) · [Preview release](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.0-rc.1)
 
-HandoffLatch compares the current Git worktree with a local checkpoint. If it detects a change, `resume` withholds the saved task and `explain` tells you why.
+![The delay changes from 250 to 400 ms. HandoffLatch blocks the stale task until the demo restores the original value.](docs/quickstart.gif)
 
-## See it in one command
+## Try it locally
 
-With Node.js 22+ and Git on your PATH, open the HandoffLatch source directory and run this in PowerShell, bash or zsh.
+You need Node.js 22+ and Git. Run these commands outside your projects. The demo uses a temporary Git repository and needs no package installation or AI account.
 
 ```sh
+git clone https://github.com/abdullahozguner/HandoffLatch.git
+cd HandoffLatch
 node quickstart.mjs
 ```
 
-The demo creates a temporary Git repository, runs the real CLI and removes the repository on normal exit. It needs no package installation, API key, account or network service.
+Expect **CURRENT → STALE → CURRENT**. The demo restores its own sample file and removes the temporary repository on normal exit. In a real project, keep intentional edits and review the diff before replacing the task.
+
+<details>
+<summary>Read the terminal output</summary>
 
 ```text
 1. Saved a task at 250 ms. Git shows " M game.txt".
@@ -28,7 +33,7 @@ The demo creates a temporary Git repository, runs the real CLI and removes the r
    CURRENT | The original task is available again.
 ```
 
-In your own project, review the diff before deciding whether to update the task. Keep intentional edits. The demo restores its own sample file to show how comparison works.
+</details>
 
 ## Choose a workflow
 
@@ -44,26 +49,19 @@ The two default MCP tools returned matching counts and CURRENT in synthetic Wind
 
 **What CURRENT means** — The sampled Git state matches the checkpoint. Ignored untracked files, chat history and external services are outside the comparison. Always review the next step. The local note is plaintext and each explicit save replaces it.
 
-## Run the full demo and tests
-
-Extract the tool outside the repository you want to check. From the folder containing `package.json`, run these commands in PowerShell. Use `npm` in place of `npm.cmd` on macOS or Linux.
-
-```powershell
-npm.cmd test
-npm.cmd run demo
-```
-
-For the offline performance suite, run the following command. See [Benchmarks](BENCHMARKS.md) for the workload, resource estimates and measured results.
-
-```powershell
-npm.cmd run benchmark
-```
-
-The demo saves a note in a temporary Git repository. A second edit to an already modified file leaves its Git status unchanged. HandoffLatch detects the edit, withholds the stale task and verifies the JSON report. On filesystems with an owner execute bit, the demo also changes just that bit. It prints `Demo passed` on success.
-
 ## Preview the working tree
 
-Run the local CLI inside the project before deciding what to hand off. No saved note is required.
+Open the project you want to check and point to the copy you cloned. Both commands are read-only and work without a saved note.
+
+**Bash or zsh**
+
+```sh
+relay="/path/to/HandoffLatch/cli.mjs"
+node "$relay" context
+node "$relay" context --redacted --json
+```
+
+**PowerShell**
 
 ```powershell
 $relay = 'C:\Tools\HandoffLatch\cli.mjs'
@@ -87,7 +85,7 @@ A successful non-redacted `resume` now includes a `workspace` summary from the s
 
 ## Quick handoff preview
 
-From a trusted Git working tree with a first commit, point to the local copy of this branch:
+From a trusted Git worktree with at least one commit, use your local CLI path. This PowerShell example prepares a handoff to Claude.
 
 ```powershell
 $relay = 'C:\Tools\HandoffLatch\cli.mjs'
@@ -124,6 +122,7 @@ node $relay resume Codex
 | --- | --- |
 | `save "goal" "next action" ["checks and blockers"]` | Replace the worktree's single local note. Checks default to `Unverified`. |
 | `save --stdin` | Read a JSON note from standard input. See the input contract below. |
+| `handoff <Codex\|Claude\|Gemini>` | [Prepare a short prompt](#quick-handoff-preview) for the next agent. Create a checkpoint only if none exists. |
 | `context [--json] [--redacted]` | Preview Git changes independently of the handoff. |
 | `check` | Report whether the stored state still matches. |
 | `inspect [--json] [--redacted]` | Read the saved note and check freshness. **Can display stale notes.** |
@@ -222,6 +221,23 @@ HandoffLatch compares the branch, commit, staged index and status before and aft
 
 These checks do not form an atomic snapshot. A change after the last check, a transient edit that is reversed, coarse filesystem timestamps or Git's own caches can hide a change. Concurrent saves are not serialized. CURRENT only means the sampled state matches. It cannot establish that instructions are still valid or tests passed.
 
+## Run the full demo and tests
+
+Extract the tool outside the repository you want to check. From the folder containing `package.json`, run these commands in PowerShell. Use `npm` in place of `npm.cmd` on macOS or Linux.
+
+```powershell
+npm.cmd test
+npm.cmd run demo
+```
+
+For the offline performance suite, run the following command. See [Benchmarks](BENCHMARKS.md) for the workload, resource estimates and measured results.
+
+```powershell
+npm.cmd run benchmark
+```
+
+The demo saves a note in a temporary Git repository. A second edit to an already modified file leaves its Git status unchanged. HandoffLatch detects the edit, withholds the stale task and verifies the JSON report. On filesystems with an owner execute bit, the demo also changes just that bit. It prints `Demo passed` on success.
+
 ## Development
 
 See [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), [Changes](CHANGELOG.md), [AGENTS.md](AGENTS.md) and [ROADMAP.md](ROADMAP.md).
@@ -232,7 +248,7 @@ HandoffLatch keeps the same CLI files, the `relaycheck` executable alias, the `r
 
 ## Try it and give feedback
 
-Run `node quickstart.mjs` from the source directory. Which line helped you decide to stop or continue? Use the handoff feedback issue template with a fictional example. Keep real notes and terminal logs private. For sensitive issues, see [Security](SECURITY.md).
+Which line helped you decide to stop or continue? [Share handoff feedback](https://github.com/abdullahozguner/HandoffLatch/issues/new?template=feedback.md) or [report a bug](https://github.com/abdullahozguner/HandoffLatch/issues/new?template=bug.md) with a fictional example. Keep real notes and terminal logs private. For sensitive issues, see [Security](SECURITY.md).
 
 ## License
 
