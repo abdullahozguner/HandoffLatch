@@ -11,7 +11,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-37465c" alt="MIT license"></a>
 </p>
 
-[Try it](#try-it-locally) · [Install](#install) · [Hand off a task](#hand-off-a-task) · [MCP setup](MCP.md) · [Reference](docs/README.md)
+<p align="center">
+  <a href="#try-it-locally">Try the demo</a> · <a href="#install">Install</a> · <a href="#hand-off-a-task">Hand off a task</a> · <a href="MCP.md">MCP setup</a> · <a href="docs/README.md">Reference</a>
+</p>
 
 You save a task to test a **250 ms** checkout delay. Someone changes it to **400 ms**. The branch, commit and `git status` look identical. HandoffLatch compares your working tree with the saved checkpoint and blocks `resume` when they differ.
 
@@ -20,6 +22,8 @@ You save a task to test a **250 ms** checkout delay. Someone changes it to **400
 </p>
 
 ## Try it locally
+
+The CLI works without an agent or API key. You can [connect Codex or Claude Code](#connect-an-agent) later.
 
 With **Node.js 22+, npm and Git**, run this from a trusted folder. It downloads the tagged source from GitHub to the npm cache and runs the demo without a global install. Use `npx.cmd` in Windows PowerShell if needed.
 
@@ -57,6 +61,14 @@ After cloning, this example works offline. If you already have the repository, r
 
 </details>
 
+### Try it in your repository
+
+From a trusted Git worktree, get a **read-only summary** without saving or replacing a task. The redacted view hides file paths and branch names.
+
+```sh
+npx --ignore-scripts https://github.com/abdullahozguner/HandoffLatch/archive/refs/tags/v0.4.1.tar.gz context --redacted
+```
+
 ## Install
 
 For regular use, install the [tagged release](https://github.com/abdullahozguner/HandoffLatch/releases/tag/v0.4.1) directly from GitHub. This adds the `handofflatch` command to your global npm tools. It also installs the legacy `relaycheck` alias. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
@@ -69,7 +81,7 @@ Check the installation with `handofflatch --version` (expected `0.4.1`). To remo
 
 ## Hand off a task
 
-In a trusted Git worktree with at least one commit, preview the changes before saving. **Each save replaces the local note.** Keep secrets out of it. Positional arguments can appear in your shell history.
+In a trusted Git worktree with at least one commit, preview the changes before saving. **Each save replaces the local note in plaintext.** Keep secrets out of it. Positional arguments can appear in your shell history.
 
 ```sh
 handofflatch context --redacted
